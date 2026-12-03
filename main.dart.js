@@ -90004,7 +90004,7 @@ c=J.J(J.d(n.a.c,"firma_adi"))
 c=A.aq(c,"i","\u0130")
 j=k.$1(A.aq(c,"\u0131","I").toUpperCase())
 i=k.$1(A.as5(J.J(J.d(n.a.c,"olusturuldu")),"dd.MM.yyyy HH:mm"))
-h=new A.dq('<!doctype html><html lang="tr"><meta charset="utf-8"><title>Sipari\u015f Formu</title>\n<style>\n  @page { size: A4 portrait; margin: 12mm; }\n  body { font: 12pt Arial, sans-serif; color: #182230; margin: 0; }\n  header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }\n  header img { width: 130px; height: auto; }\n  h1 { margin: 0 0 6px; font-size: 17pt; }\n  table { width: 100%; border-collapse: collapse; }\n  th, td { border: 1px solid #667085; padding: 7px; text-align: left; }\n  th:first-child, td:first-child { text-align: center; }\n  th:last-child, td:last-child { text-align: right; }\n  tr { break-inside: avoid; }\n  @media screen { body { max-width: 780px; margin: 20px auto; padding: 0 12px; } }\n  @media print { button { display: none; } }\n</style>\n<header><img src="data:image/png;base64,'+A.e(l)+'" alt="Adaba\u011f Market">\n<div><h1>ADABA\u011e MARKET \xb7 S\u0130PAR\u0130\u015e FORMU</h1>'+A.e(j)+" \xb7 "+A.e(i)+"</div></header>\n<table><thead><tr><th>S\u0131ra No</th><th>Barkod</th><th>\xdcr\xfcn Ad\u0131</th><th>Sipari\u015f Miktar\u0131</th></tr></thead><tbody>\n")
+h=new A.dq('<!doctype html><html lang="tr"><meta charset="utf-8"><title>Sipari\u015f Formu</title>\n<style>\n  @page { size: A4 portrait; margin: 0; }\n  * { box-sizing: border-box; }\n  body { font: 12pt Arial, sans-serif; color: #182230; margin: 0; }\n  header { display: flex; align-items: center; gap: 16px; border: 1.5px solid #667085; padding: 12px; margin-bottom: 10px; }\n  header > div { min-width: 0; overflow-wrap: anywhere; }\n  header img { flex-shrink: 0; }\n  header img { width: 130px; height: auto; }\n  h1 { margin: 0 0 6px; font-size: 17pt; }\n  table { width: 100%; border-collapse: collapse; }\n  th, td { border: 1px solid #667085; padding: 7px; text-align: left; }\n  th:first-child, td:first-child { text-align: center; }\n  th:last-child, td:last-child { text-align: right; }\n  tr { break-inside: avoid; }\n  thead { display: table-header-group; }\n  tfoot { display: table-footer-group; }\n  th.belge-basligi { padding: 0; border: 0; font-weight: normal; text-align: left; }\n  .sayfa-boslugu td { height: 12mm; padding: 0; border: 0; }\n  @media screen { body { max-width: 780px; margin: 20px auto; padding: 0 12px; } }\n  @media print { body { padding: 0 12mm; } button { display: none; } }\n</style>\n<table><thead><tr class="sayfa-boslugu"><td colspan="4"></td></tr>\n<tr><th class="belge-basligi" colspan="4"><header><img src="data:image/png;base64,'+A.e(l)+'" alt="Adaba\u011f Market">\n<div><h1>ADABA\u011e MARKET \xb7 S\u0130PAR\u0130\u015e FORMU</h1>'+A.e(j)+" \xb7 "+A.e(i)+"</div></header></th></tr>\n<tr><th>S\u0131ra No</th><th>Barkod</th><th>\xdcr\xfcn Ad\u0131</th><th>Sipari\u015f Miktar\u0131</th></tr></thead><tbody>\n")
 for(c=A.fy(n.gOh(),0,t.P),b=J.ar(c.a),c=c.b,a=new A.f0(b,c);a.p();){a0=a.c
 g=a0>=0?new A.Z(c+a0,b.gI(b)):A.a6(A.cb())
 f=null
@@ -90022,7 +90022,7 @@ a6=a5.h(a4,"miktar")
 if(typeof a6=="number"){a4=a5.h(a4,"birim")
 a4=A.fk("tr_TR").H(a6)+" "+A.eq(a4)}else a4="\u2014"
 a4="<tr><td>"+A.e(a1+1)+"</td><td>"+a2+"</td><td>"+a3+"</td><td>"+A.e(k.$1(a4))+"</td></tr>"
-a0.a+=a4}h.a+="</tbody></table>"
+a0.a+=a4}h.a+='</tbody><tfoot><tr class="sayfa-boslugu"><td colspan="4"></td></tr></tfoot></table>'
 if(a8!=null)h.a+=u.W
 h.a+="</html>"
 g=h.a
