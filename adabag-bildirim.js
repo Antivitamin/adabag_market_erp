@@ -29,7 +29,7 @@
       izin: window.Notification?.permission === 'granted',
       engelli: window.Notification?.permission === 'denied',
       abone: sdk?.User.PushSubscription.id || '',
-      aktif: !!sdk?.User.PushSubscription.optedIn, hata };
+      aktif: localStorage.getItem('adabagBildirimKapali') !== '1' && !!sdk?.User.PushSubscription.id && !!sdk?.User.PushSubscription.optedIn && window.Notification?.permission === 'granted', hata };
   }
   window.adabagBildirimDurumu = async () => JSON.stringify(await durum());
   window.adabagBildirimAc = async () => {
@@ -45,9 +45,13 @@
     return JSON.stringify(await durum());
   };
   window.adabagBildirimKapat = async () => {
-    await hazir;
     localStorage.setItem('adabagBildirimKapali', '1');
-    if (sdk) await sdk.User.PushSubscription.optOut();
+    await hazir;
+    if (sdk) {
+      try {
+        await Promise.race([sdk.User.PushSubscription.optOut(), new Promise(resolve => setTimeout(resolve, 10000))]);
+      } catch (_) { hata = 'Bu cihazda bildirimler kapalı. Sunucu bağlantısı yeniden denenecek.'; }
+    }
     return JSON.stringify(await durum());
   };
   window.adabagBildirimOnar = async () => {
