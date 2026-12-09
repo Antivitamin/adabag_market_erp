@@ -7,7 +7,7 @@
     window.OneSignalDeferred.push(async OneSignal => {
       try {
         await OneSignal.init({
-          appId: '7826413d-f93a-4229-a781-34a1df544e48',
+          appId: 'b5695cfa-bd08-4bb7-99b7-46a5bb5a590d',
           serviceWorkerOverrideForTypical: true,
           serviceWorkerPath: new URL('OneSignalSDKWorker.js', document.baseURI).pathname,
           serviceWorkerParam: { scope: new URL('push/', document.baseURI).pathname },
