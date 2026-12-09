@@ -67,7 +67,7 @@
     }
     await reg.showNotification('Adabağ Market · Cihaz testi', {
       body: 'Bu bildirimi görüyorsanız cihaz bildirimleri açık. Bu test internet üzerinden gönderilmez.',
-      icon: new URL('icons/pwa-192-v12.png', document.baseURI).href,
+      icon: new URL('icons/Icon-192.png?v=20261209-139', document.baseURI).href,
       tag: 'adabag-cihaz-testi'
     });
     return JSON.stringify({yerel: true});
